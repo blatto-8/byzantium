@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BASILEIA RHOMAION — Doğu Roma İmparatorluğu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#09090b',
+                        charcoal: '#121215',
+                        cardbg: '#16161a',
+                        gold: { light: '#f0d58c', DEFAULT: '#c9a24b', dark: '#8c6d28' },
+                        tyrian: { DEFAULT: '#591628', light: '#7d2039' }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold/30 selection:text-gold-light">
+
+<!-- ÜST NAVİGASYON BAR -->
+<header class="sticky top-0 z-50 bg-obsidian/92 backdrop-blur-md border-b border-gold/20">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-3.5 group">
+            <div class="w-12 h-12 rounded-full border border-gold/40 bg-charcoal flex items-center justify-center shadow-inner group-hover:border-gold transition">
+                <svg class="w-8 h-8 text-gold" viewBox="0 0 64 64" fill="none">
+                    <path d="M16 48C10 41 8 31 12 21C14 16 17 13 20 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M48 48C54 41 56 31 52 21C50 16 47 13 44 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M32 14V50M21 23L43 41M43 23L21 41" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M32 14C37 14 40 17 40 20.5C40 24 37 26.5 32 26.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                    <circle cx="32" cy="52" r="2" fill="currentColor"/>
+                </svg>
+            </div>
+            <div>
+                <span class="font-cinzel text-xl sm:text-2xl font-bold tracking-[0.22em] gold-text-gradient block leading-none">BASILEIA</span>
+                <span class="font-cinzel text-[10px] tracking-[0.28em] text-zinc-400 uppercase mt-1 block">ΒΑΣΙΛΕΙΑ ΡΩΜΑΙΩΝ</span>
+            </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-9 font-cinzel text-xs tracking-[0.22em] text-zinc-300">
+            <a href="index.html" class="nav-active hover:text-gold-light transition py-1">ANA SAYFA</a>
+            <a href="tarihce.html" class="hover:text-gold-light transition py-1">TARİHÇE</a>
+            <a href="imparatorlar.html" class="hover:text-gold-light transition py-1">İMPARATORLAR</a>
+            <a href="soy-agaci.html" class="hover:text-gold-light transition py-1">SOY AĞACI</a>
+            <a href="ordu.html" class="hover:text-gold-light transition py-1">ORDU</a>
+            <a href="kultur.html" class="hover:text-gold-light transition py-1">KÜLTÜR</a>
+        </nav>
+
+        <div class="flex lg:hidden items-center">
+            <select onchange="if(this.value) window.location.href=this.value" class="bg-charcoal border border-gold/30 text-gold-light font-cinzel text-xs rounded px-3 py-1.5 focus:outline-none">
+                <option value="index.html" selected>ANA SAYFA</option>
+                <option value="tarihce.html">TARİHÇE</option>
+                <option value="imparatorlar.html">İMPARATORLAR</option>
+                <option value="soy-agaci.html">SOY AĞACI</option>
+                <option value="ordu.html">ORDU</option>
+                <option value="kultur.html">KÜLTÜR</option>
+            </select>
+        </div>
+    </div>
+</header>
+
+<main class="flex-1 fade-in">
+    <!-- HERO BÖLÜMÜ (images/Bizans.png Arkaplanlı) -->
+    <div class="relative byzantine-hero border-b border-gold/20 overflow-hidden bg-cover bg-center bg-no-repeat" style="background-image: url('images/Bizans.png'); filter: brightness(1.1) contrast(1.03);">
+        <!-- Görselin üzerindeki yazılar okunsun ve alt tarafı siyah zemine yumuşakça erisin diye koyu degrade katman -->
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-obsidian/15 to-obsidian pointer-events-none"></div>
+        <div class="relative max-w-[1380px] mx-auto px-6 py-24 sm:py-32 text-center flex flex-col items-center">
+            <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-obsidian/75 backdrop-blur-sm border border-gold/30 mb-6">
+                <span class="text-gold text-xs">✦</span>
+                <span class="font-cinzel text-[11px] tracking-[0.3em] text-gold-light uppercase">MS 330 — MS 1453 • NOVA ROMA</span>
+                <span class="text-gold text-xs">✦</span>
+            </div>
+
+            <h1 class="font-cinzel text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-[0.22em] gold-text-gradient drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)]">
+                BİZANS
+            </h1>
+            <h2 class="font-cinzel text-lg sm:text-2xl lg:text-[28px] tracking-[0.36em] text-zinc-100 mt-3 font-normal drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+                İMPARATORLUĞU
+            </h2>
+
+            <p class="font-garamond italic text-lg sm:text-xl text-zinc-200 tracking-[0.14em] mt-5 max-w-2xl drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
+                DOĞU ROMA'NIN BİN YILLIK MİRASI, KONSTANTİNOPOLİS'İN ALTIN ÇAĞI VE DİRENİŞİ.
+            </p>
+
+            <div class="mt-5 text-gold text-sm">✦</div>
+        </div>
+
+    </div>
+    <!-- ALT DASHBOARD (3 Sütunlu Yapı - Her link kendi sayfasına gider) -->
+    <div class="max-w-[1380px] mx-auto px-6 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+            <!-- SOL KOLON: HAKKINDA -> İmparatorlar Arşivi'ne yönlendirir -->
+            <div class="lg:col-span-3 flex flex-col justify-between bg-charcoal/60 rounded-lg p-6 gold-border">
+                <div>
+                    <h3 class="font-cinzel text-sm tracking-[0.24em] text-gold-light uppercase pb-3 border-b border-gold/20">
+                        HAKKINDA
+                    </h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed mt-4 font-light">
+                        Doğu Roma İmparatorluğu, I. Konstantinos'un 330 yılında Byzantion'u <span class="text-zinc-200">Nova Roma</span> (Konstantinopolis) adıyla başkent ilan etmesinden 1453'e kadar bin yılı aşkın süre ayakta kalan kadim medeniyettir.
+                    </p>
+                    <p class="text-zinc-400 text-sm leading-relaxed mt-3 font-light">
+                        Roma hukukunu, Grek felsefesini ve Ortodoks Hristiyan estetiğini birleştirerek Avrupa ve Akdeniz dünyasını şekillendirmiştir.
+                    </p>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-gold/15">
+                    <a href="imparatorlar.html" class="block text-center w-full py-2.5 rounded border border-gold/40 hover:border-gold hover:bg-gold/10 font-cinzel text-xs tracking-[0.2em] text-gold-light transition">
+                        HANEDANLARI İNCELE
+                    </a>
+                </div>
+            </div>
+
+            <!-- ORTA KOLON: 4 KATEGORİ KARTI -> 4 Ayrı HTML Dosyasına Gider -->
+            <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Kart 1: tarihce.html -->
+                <a href="tarihce.html" class="bg-cardbg rounded-lg p-5 gold-border gold-border-hover flex flex-col items-center text-center justify-between group">
+                    <div class="mt-3 w-16 h-16 flex items-center justify-center">
+                        <svg class="w-12 h-12 text-gold group-hover:scale-110 transition-transform" viewBox="0 0 48 48" fill="none">
+                            <path d="M12 38C7 32 6 23 10 15C12 11 14 9 17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M36 38C41 32 42 23 38 15C36 11 34 9 31 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="24" cy="24" r="9" stroke="currentColor" stroke-width="2"/>
+                            <path d="M24 18V24L28 27" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="my-4">
+                        <h4 class="font-cinzel text-xs tracking-[0.18em] text-gold-light font-semibold">TARİHÇE</h4>
+                        <p class="text-zinc-400 text-xs leading-relaxed mt-3">
+                            Konstantin'den Palaiologoslara imparatorluğun yükselişi, krizleri ve dönüm noktaları.
+                        </p>
+                    </div>
+                    <span class="text-[10px] font-cinzel tracking-widest text-gold/70 group-hover:text-gold">KRONOLOJİ →</span>
+                </a>
+
+                <!-- Kart 2: imparatorlar.html -->
+                <a href="imparatorlar.html" class="bg-cardbg rounded-lg p-5 gold-border gold-border-hover flex flex-col items-center text-center justify-between group">
+                    <div class="mt-3 w-16 h-16 flex items-center justify-center">
+                        <svg class="w-13 h-13 text-gold group-hover:scale-110 transition-transform" viewBox="0 0 64 48" fill="none">
+                            <path d="M32 14L25 8L20 12L26 18M32 14L39 8L44 12L38 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M26 18C18 16 10 20 6 26C12 26 18 28 22 32C25 35 28 38 32 42C36 38 39 35 42 32C46 28 52 26 58 26C54 20 46 16 38 18" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                            <circle cx="32" cy="25" r="4" stroke="currentColor" stroke-width="1.8"/>
+                            <path d="M32 6V11M29 8.5H35" stroke="currentColor" stroke-width="1.8"/>
+                        </svg>
+                    </div>
+                    <div class="my-4">
+                        <h4 class="font-cinzel text-xs tracking-[0.16em] text-gold-light font-semibold">İMPARATORLAR</h4>
+                        <p class="text-zinc-400 text-xs leading-relaxed mt-3">
+                            Justinianus, Makedon ve Komnenos hanedanları, basileuslar ve stratejik hamleleri.
+                        </p>
+                    </div>
+                    <span class="text-[10px] font-cinzel tracking-widest text-gold/70 group-hover:text-gold">ARŞİV →</span>
+                </a>
+
+                <!-- Kart 3: ordu.html -->
+                <a href="ordu.html" class="bg-cardbg rounded-lg p-5 gold-border gold-border-hover flex flex-col items-center text-center justify-between group">
+                    <div class="mt-3 w-16 h-16 flex items-center justify-center">
+                        <svg class="w-12 h-12 text-gold group-hover:scale-110 transition-transform" viewBox="0 0 48 48" fill="none">
+                            <path d="M24 6L38 12V24C38 33 32 39 24 43C16 39 10 33 10 24V12L24 6Z" stroke="currentColor" stroke-width="2"/>
+                            <path d="M24 12V36M16 22H32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="my-4">
+                        <h4 class="font-cinzel text-xs tracking-[0.18em] text-gold-light font-semibold">ORDU</h4>
+                        <p class="text-zinc-400 text-xs leading-relaxed mt-3">
+                            Thema sistemi, Katafrakt süvarileri, Varangian Muhafızları ve Rum Ateşi.
+                        </p>
+                    </div>
+                    <span class="text-[10px] font-cinzel tracking-widest text-gold/70 group-hover:text-gold">STRATEJİ →</span>
+                </a>
+
+                <!-- Kart 4: kultur.html -->
+                <a href="kultur.html" class="bg-cardbg rounded-lg p-5 gold-border gold-border-hover flex flex-col items-center text-center justify-between group">
+                    <div class="mt-3 w-16 h-16 flex items-center justify-center">
+                        <svg class="w-12 h-12 text-gold group-hover:scale-110 transition-transform" viewBox="0 0 48 48" fill="none">
+                            <path d="M12 24C12 16 36 16 36 24" stroke="currentColor" stroke-width="2"/>
+                            <path d="M24 11V16M21.5 13.5H26.5" stroke="currentColor" stroke-width="1.8"/>
+                            <rect x="9" y="24" width="30" height="15" stroke="currentColor" stroke-width="2"/>
+                            <path d="M16 39V30C16 28.5 19 28.5 19 30V39M22.5 39V30C22.5 28.5 25.5 28.5 25.5 30V39M29 39V30C29 28.5 32 28.5 32 30V39" stroke="currentColor" stroke-width="1.6"/>
+                        </svg>
+                    </div>
+                    <div class="my-4">
+                        <h4 class="font-cinzel text-xs tracking-[0.18em] text-gold-light font-semibold">KÜLTÜR</h4>
+                        <p class="text-zinc-400 text-xs leading-relaxed mt-3">
+                            Ayasofya mimarisi, Corpus Juris Civilis hukuku, mozaik sanatı ve diplomasi.
+                        </p>
+                    </div>
+                    <span class="text-[10px] font-cinzel tracking-widest text-gold/70 group-hover:text-gold">MEDENİYET →</span>
+                </a>
+            </div>
+
+            <!-- SAĞ KOLON: ÖNE ÇIKAN -> kultur.html -->
+            <div class="lg:col-span-3 flex flex-col bg-charcoal/60 rounded-lg p-6 gold-border">
+                <h3 class="font-cinzel text-sm tracking-[0.24em] text-gold-light uppercase pb-3 border-b border-gold/20">
+                    ÖNE ÇIKAN
+                </h3>
+
+                <a href="kultur.html" class="mt-4 rounded-md overflow-hidden border border-gold/25 bg-cardbg group flex-1 flex flex-col">
+                    <div class="h-32 relative bg-gradient-to-br from-tyrian via-[#2a1610] to-obsidian flex items-center justify-center overflow-hidden">
+                        <svg class="w-44 h-28 text-gold/85 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 220 130" fill="none">
+                            <path d="M55 85 C55 38, 165 38, 165 85" stroke="currentColor" stroke-width="2.5" fill="rgba(201,162,75,0.1)"/>
+                            <path d="M25 95 C25 65, 65 65, 65 95" stroke="currentColor" stroke-width="1.8"/>
+                            <path d="M155 95 C155 65, 195 65, 195 95" stroke="currentColor" stroke-width="1.8"/>
+                            <rect x="20" y="95" width="180" height="22" stroke="currentColor" stroke-width="2" fill="rgba(9,9,11,0.6)"/>
+                            <path d="M110 24V36M105 29H115" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="85" cy="72" r="3" fill="currentColor"/>
+                            <circle cx="102" cy="68" r="3" fill="currentColor"/>
+                            <circle cx="118" cy="68" r="3" fill="currentColor"/>
+                            <circle cx="135" cy="72" r="3" fill="currentColor"/>
+                        </svg>
+                        <span class="absolute bottom-2 right-2.5 text-[10px] font-cinzel tracking-widest bg-obsidian/80 px-2 py-0.5 rounded text-gold border border-gold/30">MS 537</span>
+                    </div>
+
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-cinzel text-sm tracking-[0.16em] text-gold-light group-hover:text-white transition">
+                                HAGIA SOPHIA
+                            </h4>
+                            <p class="text-zinc-400 text-xs leading-relaxed mt-2">
+                                I. Justinianus tarafından Trallesli Anthemius ve Miletli İsidoros'a inşa ettirilen kutsal bilgelik mabedi ve kubbe mühendisliği harikası.
+                            </p>
+                        </div>
+                        <div class="mt-3 pt-2 border-t border-gold/10 flex justify-between items-center text-[11px] text-gold">
+                            <span>Mimari & Kültür</span>
+                            <span>Detay →</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<footer class="border-t border-gold/20 bg-obsidian py-8 mt-16">
+    <div class="max-w-[1380px] mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <div class="font-cinzel tracking-[0.2em] text-zinc-400">BASILEIA RHOMAION • DOĞU ROMA TARİHİ ARŞİVİ</div>
+        <div class="font-cinzel tracking-widest text-gold/70">MS 330 — MS 1453</div>
+    </div>
+</footer>
+
+</body>
+</html>

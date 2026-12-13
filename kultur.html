@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kültür & Hukuk — BASILEIA RHOMAION</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#09090b',
+                        charcoal: '#121215',
+                        cardbg: '#16161a',
+                        gold: { light: '#f0d58c', DEFAULT: '#c9a24b', dark: '#8c6d28' },
+                        tyrian: { DEFAULT: '#591628', light: '#7d2039' }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold/30 selection:text-gold-light">
+
+<header class="sticky top-0 z-50 bg-obsidian/92 backdrop-blur-md border-b border-gold/20">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-3.5 group">
+            <div class="w-12 h-12 rounded-full border border-gold/40 bg-charcoal flex items-center justify-center shadow-inner group-hover:border-gold transition">
+                <svg class="w-8 h-8 text-gold" viewBox="0 0 64 64" fill="none">
+                    <path d="M16 48C10 41 8 31 12 21C14 16 17 13 20 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M48 48C54 41 56 31 52 21C50 16 47 13 44 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M32 14V50M21 23L43 41M43 23L21 41" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M32 14C37 14 40 17 40 20.5C40 24 37 26.5 32 26.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                    <circle cx="32" cy="52" r="2" fill="currentColor"/>
+                </svg>
+            </div>
+            <div>
+                <span class="font-cinzel text-xl sm:text-2xl font-bold tracking-[0.22em] gold-text-gradient block leading-none">BASILEIA</span>
+                <span class="font-cinzel text-[10px] tracking-[0.28em] text-zinc-400 uppercase mt-1 block">ΒΑΣΙΛΕΙΑ ΡΩΜΑΙΩΝ</span>
+            </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-9 font-cinzel text-xs tracking-[0.22em] text-zinc-300">
+            <a href="index.html" class="hover:text-gold-light transition py-1">ANA SAYFA</a>
+            <a href="tarihce.html" class="hover:text-gold-light transition py-1">TARİHÇE</a>
+            <a href="imparatorlar.html" class="hover:text-gold-light transition py-1">İMPARATORLAR</a>
+            <a href="soy-agaci.html" class="hover:text-gold-light transition py-1">SOY AĞACI</a>
+            <a href="ordu.html" class="hover:text-gold-light transition py-1">ORDU</a>
+            <a href="kultur.html" class="nav-active hover:text-gold-light transition py-1">KÜLTÜR</a>
+        </nav>
+
+        <div class="flex lg:hidden items-center">
+            <select onchange="if(this.value) window.location.href=this.value" class="bg-charcoal border border-gold/30 text-gold-light font-cinzel text-xs rounded px-3 py-1.5 focus:outline-none">
+                <option value="index.html">ANA SAYFA</option>
+                <option value="tarihce.html">TARİHÇE</option>
+                <option value="imparatorlar.html">İMPARATORLAR</option>
+                <option value="soy-agaci.html">SOY AĞACI</option>
+                <option value="ordu.html">ORDU</option>
+                <option value="kultur.html" selected>KÜLTÜR</option>
+            </select>
+        </div>
+    </div>
+</header>
+
+<main class="flex-1 fade-in max-w-[1380px] w-full mx-auto px-6 py-12">
+    <div class="border-b border-gold/25 pb-6 mb-8">
+        <span class="font-cinzel text-xs tracking-[0.28em] text-gold uppercase">MEDENİYET, HUKUK VE ORTODOKSLUK</span>
+        <h1 class="font-cinzel text-3xl sm:text-4xl gold-text-gradient tracking-[0.15em] mt-1">BİZANS KÜLTÜRÜ VE DEVLET AKLI</h1>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="culture-grid">
+    </div>
+</main>
+
+<footer class="border-t border-gold/20 bg-obsidian py-8 mt-16">
+    <div class="max-w-[1380px] mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <div class="font-cinzel tracking-[0.2em] text-zinc-400">BASILEIA RHOMAION • DOĞU ROMA TARİHİ ARŞİVİ</div>
+        <div class="font-cinzel tracking-widest text-gold/70">MS 330 — MS 1453</div>
+    </div>
+</footer>
+
+<script>
+    const CULTURE_DATA = [
+        {
+            title: 'Corpus Juris Civilis (Roma Hukuku)',
+            subtitle: 'Tribonianus & I. Justinianus (529-534)',
+            desc: 'Yüzyıllara yayılmış dağınık Roma yasalarının Codex, Digesta ve Institutiones başlıkları altında sistemleştirilmesidir. Günümüz Kıta Avrupası medeni hukukunun doğrudan temelidir.'
+        },
+        {
+            title: 'Ayasofya ve Kubbe Mühendisliği',
+            subtitle: 'Pandantif Sistemi & Işık Estetiği',
+            desc: 'Kare bir plan üzerine devasa dairesel bir kubbe oturtmayı başaran pandantif tekniği, içeride "gökten altın bir zincirle asılıymış" hissi uyandıran mistik bir ışık atmosferi yaratmıştır.'
+        },
+        {
+            title: 'Bizans Diplomasisi (Barbarlar Bürosu)',
+            subtitle: 'Altın, Unvan ve Evlilik İttifakları',
+            desc: 'Bizanslılar savaşı en son çare görürdü. Komşu kavimleri birbirine kırdırmak, yabancı prenslere saray unvanları dağıtmak ve Konstantinopolis\'in ihtişamıyla elçileri büyülemek devlet sanatının parçasıydı.'
+        },
+        {
+            title: 'İkonoklazm ve Ortodoks Sanatı',
+            subtitle: '726 — 843 Tasvir Kırıcılık Krizi',
+            desc: 'Dini tasvirlerin (ikonaların) yasaklanması imparatorluğu bir yüzyıldan fazla sarstı. 843\'te ikonaların zaferiyle Bizans mozaik ve fresk sanatı teolojik derinliğine kavuştu.'
+        }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('culture-grid').innerHTML = CULTURE_DATA.map(c => `
+                <div class="bg-cardbg rounded-lg p-6 gold-border gold-border-hover flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-garamond italic text-gold-light text-base">${c.subtitle}</span>
+                        <h3 class="font-cinzel text-xl text-zinc-100 mt-1">${c.title}</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed mt-3">${c.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+    });
+</script>
+</body>
+</html>

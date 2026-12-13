@@ -1,0 +1,274 @@
+body {
+    background-color: #09090b;
+    color: #e4e4e7;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+.font-cinzel {
+    font-family: 'Cinzel', serif;
+}
+
+.font-garamond {
+    font-family: 'Cormorant Garamond', serif;
+}
+
+/* Altın Parlama ve Kenarlık Efektleri */
+.gold-text-gradient {
+    background: linear-gradient(180deg, #f5e1a4 0%, #c9a24b 55%, #8f6f29 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.gold-border {
+    border: 1px solid rgba(201, 162, 75, 0.24);
+}
+
+.gold-border-hover {
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.gold-border-hover:hover {
+    border-color: rgba(201, 162, 75, 0.65);
+    box-shadow: 0 10px 30px -10px rgba(201, 162, 75, 0.18);
+    transform: translateY(-3px);
+}
+
+/* Hero Atmosferik Arkaplan */
+.byzantine-hero {
+    background-color: #09090b;
+    background-position: center 35%;
+    background-size: cover;
+}
+
+/* Özel Scrollbar */
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #2c261a;
+    border-radius: 4px;
+    border: 1px solid rgba(201, 162, 75, 0.25);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #8c6d28;
+}
+
+.nav-active {
+    color: #f0d58c !important;
+    position: relative;
+}
+
+.nav-active::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    right: 0;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #c9a24b, transparent);
+}
+
+.fade-in {
+    animation: fadeIn 0.35s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+body {
+    background-color: #09090b;
+    color: #e4e4e7;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+.font-cinzel { font-family: 'Cinzel', serif; }
+.font-garamond { font-family: 'Cormorant Garamond', serif; }
+
+.gold-text-gradient {
+    background: linear-gradient(180deg, #f5e1a4 0%, #c9a24b 55%, #8f6f29 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.gold-border {
+    border: 1px solid rgba(201, 162, 75, 0.24);
+}
+
+.gold-border-hover {
+    transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.gold-border-hover:hover {
+    border-color: rgba(201, 162, 75, 0.75);
+    box-shadow: 0 10px 30px -10px rgba(201, 162, 75, 0.22);
+    transform: translateY(-3px);
+}
+
+.byzantine-hero {
+    background:
+            radial-gradient(circle at 50% 42%, rgba(201, 162, 75, 0.16) 0%, rgba(89, 22, 40, 0.22) 42%, rgba(9, 9, 11, 0.96) 82%),
+            linear-gradient(180deg, rgba(9, 9, 11, 0.35) 0%, rgba(9, 9, 11, 0.15) 55%, #09090b 100%);
+}
+
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: #09090b; }
+::-webkit-scrollbar-thumb {
+    background: #2c261a;
+    border-radius: 4px;
+    border: 1px solid rgba(201, 162, 75, 0.25);
+}
+::-webkit-scrollbar-thumb:hover { background: #8c6d28; }
+
+.nav-active {
+    color: #f0d58c !important;
+    position: relative;
+}
+
+.nav-active::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    right: 0;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #c9a24b, transparent);
+}
+
+.fade-in { animation: fadeIn 0.35s ease-out forwards; }
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+   CK3 TARZI SOY AĞACI BAĞLANTI ÇİZGİLERİ
+   ========================================================= */
+.ck-tree ul {
+    padding-top: 26px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.ck-tree li {
+    text-align: center;
+    list-style-type: none;
+    position: relative;
+    padding: 26px 10px 0 10px;
+}
+
+/* Yatay bağlantı çizgileri */
+.ck-tree li::before,
+.ck-tree li::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 50%;
+    border-top: 1.5px solid rgba(201, 162, 75, 0.45);
+    width: 50%;
+    height: 26px;
+}
+
+.ck-tree li::after {
+    right: auto;
+    left: 50%;
+    border-left: 1.5px solid rgba(201, 162, 75, 0.45);
+}
+
+/* Tek çocuk varsa yatay çizgiyi gizle */
+.ck-tree li:only-child::after,
+.ck-tree li:only-child::before {
+    display: none;
+}
+
+.ck-tree li:only-child {
+    padding-top: 0;
+}
+
+/* En sol ve en sağ dal uçlarını temizle */
+.ck-tree li:first-child::before,
+.ck-tree li:last-child::after {
+    border: 0 none;
+}
+
+.ck-tree li:last-child::before {
+    border-right: 1.5px solid rgba(201, 162, 75, 0.45);
+    border-radius: 0 6px 0 0;
+}
+
+.ck-tree li:first-child::after {
+    border-radius: 6px 0 0 0;
+}
+
+/* Ebeveynden aşağı inen dikey çizgi */
+.ck-tree ul ul::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    border-left: 1.5px solid rgba(201, 162, 75, 0.45);
+    width: 0;
+    height: 26px;
+}
+
+/* CK3 Karakter Düğüm Kartı */
+.ck-node {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    width: 178px;
+    background: linear-gradient(180deg, #1b1a20 0%, #111114 100%);
+    border: 1px solid rgba(201, 162, 75, 0.32);
+    border-radius: 8px;
+    padding: 12px 10px;
+    position: relative;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.ck-node:hover {
+    border-color: #f0d58c;
+    box-shadow: 0 0 24px rgba(201, 162, 75, 0.25);
+    transform: translateY(-3px);
+    z-index: 10;
+}
+
+/* İmparator (Basileus) olan karakterlere özel erguvan-altın çerçeve */
+.ck-node.is-emperor {
+    border: 1.5px solid #c9a24b;
+    background: linear-gradient(180deg, rgba(89, 22, 40, 0.45) 0%, #131317 65%);
+}
+
+.ck-avatar-ring {
+    width: 52px;
+    height: 52px;
+    border-radius: 9999px;
+    border: 2px solid rgba(201, 162, 75, 0.55);
+    background: #09090b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+    position: relative;
+}
+
+.ck-node.is-emperor .ck-avatar-ring {
+    border-color: #f0d58c;
+    box-shadow: 0 0 12px rgba(201, 162, 75, 0.35);
+}

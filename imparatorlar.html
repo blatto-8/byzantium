@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İmparatorlar — BASILEIA RHOMAION</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#09090b',
+                        charcoal: '#121215',
+                        cardbg: '#16161a',
+                        gold: { light: '#f0d58c', DEFAULT: '#c9a24b', dark: '#8c6d28' },
+                        tyrian: { DEFAULT: '#591628', light: '#7d2039' }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold/30 selection:text-gold-light">
+
+<header class="sticky top-0 z-50 bg-obsidian/92 backdrop-blur-md border-b border-gold/20">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-3.5 group">
+            <div class="w-12 h-12 rounded-full border border-gold/40 bg-charcoal flex items-center justify-center shadow-inner group-hover:border-gold transition">
+                <svg class="w-8 h-8 text-gold" viewBox="0 0 64 64" fill="none">
+                    <path d="M16 48C10 41 8 31 12 21C14 16 17 13 20 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M48 48C54 41 56 31 52 21C50 16 47 13 44 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M32 14V50M21 23L43 41M43 23L21 41" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M32 14C37 14 40 17 40 20.5C40 24 37 26.5 32 26.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                    <circle cx="32" cy="52" r="2" fill="currentColor"/>
+                </svg>
+            </div>
+            <div>
+                <span class="font-cinzel text-xl sm:text-2xl font-bold tracking-[0.22em] gold-text-gradient block leading-none">BASILEIA</span>
+                <span class="font-cinzel text-[10px] tracking-[0.28em] text-zinc-400 uppercase mt-1 block">ΒΑΣΙΛΕΙΑ ΡΩΜΑΙΩΝ</span>
+            </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-8 font-cinzel text-xs tracking-[0.22em] text-zinc-300">
+            <a href="index.html" class="hover:text-gold-light transition py-1">ANA SAYFA</a>
+            <a href="tarihce.html" class="hover:text-gold-light transition py-1">TARİHÇE</a>
+            <a href="imparatorlar.html" class="nav-active hover:text-gold-light transition py-1">İMPARATORLAR</a>
+            <a href="soy-agaci.html" class="hover:text-gold-light transition py-1">SOY AĞACI</a>
+            <a href="ordu.html" class="hover:text-gold-light transition py-1">ORDU</a>
+            <a href="kultur.html" class="hover:text-gold-light transition py-1">KÜLTÜR</a>
+        </nav>
+
+        <div class="flex lg:hidden items-center">
+            <select onchange="if(this.value) window.location.href=this.value" class="bg-charcoal border border-gold/30 text-gold-light font-cinzel text-xs rounded px-3 py-1.5 focus:outline-none">
+                <option value="index.html">ANA SAYFA</option>
+                <option value="tarihce.html">TARİHÇE</option>
+                <option value="imparatorlar.html" selected>İMPARATORLAR</option>
+                <option value="soy-agaci.html">SOY AĞACI</option>
+                <option value="ordu.html">ORDU</option>
+                <option value="kultur.html">KÜLTÜR</option>
+            </select>
+        </div>
+    </div>
+</header>
+
+<main class="flex-1 fade-in max-w-[1380px] w-full mx-auto px-6 py-12">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between border-b border-gold/25 pb-6 mb-8 gap-5">
+        <div>
+            <span class="font-cinzel text-xs tracking-[0.28em] text-gold uppercase">BASILEIS & HANEDANLAR</span>
+            <h1 class="font-cinzel text-3xl sm:text-4xl gold-text-gradient tracking-[0.15em] mt-1">İMPARATORLAR ARŞİVİ</h1>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+            <input type="text" id="emperor-search" oninput="renderEmperors()" placeholder="İmparator, olay veya unvan ara..." class="bg-cardbg border border-gold/30 rounded px-4 py-2 text-sm text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-gold w-full sm:w-64">
+            <select id="dynasty-filter" onchange="renderEmperors()" class="bg-cardbg border border-gold/30 rounded px-4 py-2 text-sm text-gold-light font-cinzel tracking-wider focus:outline-none focus:border-gold">
+                <option value="all">TÜM HANEDANLAR</option>
+                <option value="Konstantin">Konstantin Hanedanı</option>
+                <option value="Hanedansız">Hanedansız (Geçiş)</option>
+                <option value="Valentinianus">Valentinianus Hanedanı</option>
+                <option value="Theodosius">Theodosius Hanedanı</option>
+                <option value="Leon">Leon Hanedanı</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="emperors-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+</main>
+
+<footer class="border-t border-gold/20 bg-obsidian py-8 mt-16">
+    <div class="max-w-[1380px] mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <div class="font-cinzel tracking-[0.2em] text-zinc-400">BASILEIA RHOMAION • DOĞU ROMA TARİHİ ARŞİVİ</div>
+        <div class="font-cinzel tracking-widest text-gold/70">MS 330 — MS 1453</div>
+    </div>
+</footer>
+
+<script src="veri.js"></script>
+<script>
+    function renderEmperors() {
+        const query = document.getElementById("emperor-search").value.toLowerCase().trim();
+        const dynasty = document.getElementById("dynasty-filter").value;
+        const grid = document.getElementById("emperors-grid");
+
+        const list = Object.values(PEOPLE_DB).filter(p => p.showInEmperorsList);
+
+        const filtered = list.filter(emp => {
+            const matchDynasty = dynasty === "all" || emp.dynasty === dynasty;
+            const matchQuery = !query ||
+                emp.name.toLowerCase().includes(query) ||
+                emp.summary.toLowerCase().includes(query) ||
+                emp.title.toLowerCase().includes(query) ||
+                emp.tags.some(t => t.toLowerCase().includes(query));
+            return matchDynasty && matchQuery;
+        });
+
+        if (filtered.length === 0) {
+            grid.innerHTML = '<div class="col-span-full text-center py-12 text-zinc-400 font-cinzel tracking-wider">Aramanızla eşleşen imparator bulunamadı.</div>';
+            return;
+        }
+
+        grid.innerHTML = filtered.map(emp => `
+                <a href="kisi.html?id=${emp.id}" class="bg-cardbg rounded-lg p-6 gold-border gold-border-hover flex flex-col justify-between group block">
+                    <div>
+                        <div class="flex items-center justify-between text-xs mb-3">
+                            <span class="px-2.5 py-0.5 rounded bg-tyrian/50 border border-gold/30 text-gold-light font-cinzel tracking-wider">${emp.dynasty} Hanedanı</span>
+                            <span class="font-cinzel text-gold font-semibold">${emp.reign}</span>
+                        </div>
+                        <h3 class="font-cinzel text-xl text-zinc-100 group-hover:text-gold-light transition tracking-wide">${emp.name}</h3>
+                        <p class="font-garamond italic text-gold-light text-base mt-0.5">${emp.title}</p>
+                        <p class="text-zinc-400 text-sm leading-relaxed mt-3">${emp.summary}</p>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-gold/15 flex items-center justify-between gap-2">
+                        <div class="flex flex-wrap gap-1.5">
+                            ${emp.tags.map(t => `<span class="text-[10px] px-2 py-0.5 rounded bg-obsidian text-zinc-400 border border-zinc-800">${t}</span>`).join("")}
+                        </div>
+                        <span class="shrink-0 font-cinzel text-[11px] tracking-wider text-gold/70 group-hover:text-gold transition">İNCELE →</span>
+                    </div>
+                </a>
+            `).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", renderEmperors);
+</script>
+</body>
+</html>

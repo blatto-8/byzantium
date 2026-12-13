@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biyografi — BASILEIA RHOMAION</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#09090b',
+                        charcoal: '#121215',
+                        cardbg: '#16161a',
+                        gold: { light: '#f0d58c', DEFAULT: '#c9a24b', dark: '#8c6d28' },
+                        tyrian: { DEFAULT: '#591628', light: '#7d2039' }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold/30 selection:text-gold-light">
+
+<header class="sticky top-0 z-50 bg-obsidian/92 backdrop-blur-md border-b border-gold/20">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-3.5 group">
+            <div class="w-12 h-12 rounded-full border border-gold/40 bg-charcoal flex items-center justify-center shadow-inner group-hover:border-gold transition">
+                <svg class="w-8 h-8 text-gold" viewBox="0 0 64 64" fill="none">
+                    <path d="M16 48C10 41 8 31 12 21C14 16 17 13 20 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M48 48C54 41 56 31 52 21C50 16 47 13 44 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M32 14V50M21 23L43 41M43 23L21 41" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M32 14C37 14 40 17 40 20.5C40 24 37 26.5 32 26.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                    <circle cx="32" cy="52" r="2" fill="currentColor"/>
+                </svg>
+            </div>
+            <div>
+                <span class="font-cinzel text-xl sm:text-2xl font-bold tracking-[0.22em] gold-text-gradient block leading-none">BASILEIA</span>
+                <span class="font-cinzel text-[10px] tracking-[0.28em] text-zinc-400 uppercase mt-1 block">ΒΑΣΙΛΕΙΑ ΡΩΜΑΙΩΝ</span>
+            </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-8 font-cinzel text-xs tracking-[0.22em] text-zinc-300">
+            <a href="index.html" class="hover:text-gold-light transition py-1">ANA SAYFA</a>
+            <a href="tarihce.html" class="hover:text-gold-light transition py-1">TARİHÇE</a>
+            <a href="imparatorlar.html" class="hover:text-gold-light transition py-1">İMPARATORLAR</a>
+            <a href="soy-agaci.html" class="hover:text-gold-light transition py-1">SOY AĞACI</a>
+            <a href="ordu.html" class="hover:text-gold-light transition py-1">ORDU</a>
+            <a href="kultur.html" class="hover:text-gold-light transition py-1">KÜLTÜR</a>
+        </nav>
+
+        <div class="flex lg:hidden items-center">
+            <select onchange="if(this.value) window.location.href=this.value" class="bg-charcoal border border-gold/30 text-gold-light font-cinzel text-xs rounded px-3 py-1.5 focus:outline-none">
+                <option value="">SAYFAYA GİT...</option>
+                <option value="index.html">ANA SAYFA</option>
+                <option value="tarihce.html">TARİHÇE</option>
+                <option value="imparatorlar.html">İMPARATORLAR</option>
+                <option value="soy-agaci.html">SOY AĞACI</option>
+                <option value="ordu.html">ORDU</option>
+                <option value="kultur.html">KÜLTÜR</option>
+            </select>
+        </div>
+    </div>
+</header>
+
+<main class="flex-1 fade-in max-w-[1200px] w-full mx-auto px-6 py-10">
+    <div class="mb-6 flex items-center justify-between gap-4">
+        <a href="imparatorlar.html" class="inline-flex items-center gap-2 font-cinzel text-xs tracking-[0.2em] text-gold hover:text-gold-light transition">
+            <span>←</span> İMPARATORLAR LİSTESİ
+        </a>
+        <a href="soy-agaci.html" class="font-cinzel text-xs tracking-[0.18em] text-zinc-400 hover:text-gold transition">
+            SOY AĞACI →
+        </a>
+    </div>
+
+    <div id="person-container"></div>
+</main>
+
+<footer class="border-t border-gold/20 bg-obsidian py-8 mt-16">
+    <div class="max-w-[1380px] mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <div class="font-cinzel tracking-[0.2em] text-zinc-400">BASILEIA RHOMAION • DOĞU ROMA TARİHİ ARŞİVİ</div>
+        <div class="font-cinzel tracking-widest text-gold/70">MS 330 — MS 1453</div>
+    </div>
+</footer>
+
+<script src="veri.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id");
+        const container = document.getElementById("person-container");
+
+        if (!id || !PEOPLE_DB[id]) {
+            container.innerHTML = `
+                    <div class="bg-cardbg rounded-xl p-12 gold-border text-center">
+                        <h1 class="font-cinzel text-2xl text-gold-light">Kayıt Bulunamadı</h1>
+                        <p class="text-zinc-400 text-sm mt-2">Aradığın kişi henüz veri.js içine eklenmemiş.</p>
+                        <a href="imparatorlar.html" class="inline-block mt-6 px-6 py-2.5 rounded bg-gold text-obsidian font-cinzel text-xs font-bold tracking-wider">İMPARATORLARA DÖN</a>
+                    </div>
+                `;
+            return;
+        }
+
+        const person = PEOPLE_DB[id];
+        document.title = `${person.name} — BASILEIA RHOMAION`;
+
+        const parentHTML = person.parent
+            ? `<a href="kisi.html?id=${person.parent.id}" class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-obsidian border border-gold/30 hover:border-gold text-xs text-gold-light transition">
+                    <span>↑</span>
+                    <strong class="font-cinzel">${person.parent.name}</strong>
+                   </a>`
+            : `<span class="text-xs text-zinc-500 italic">Kurucu / Bağımsız Hat</span>`;
+
+        const childrenHTML = person.children && person.children.length > 0
+            ? person.children.map(ch => `
+                    <a href="kisi.html?id=${ch.id}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-tyrian/40 border border-gold/35 hover:border-gold text-xs text-zinc-100 transition">
+                        <span>↓</span>
+                        <span class="font-cinzel">${ch.name}</span>
+                    </a>
+                `).join("")
+            : `<span class="text-xs text-zinc-500 italic">Kayıtlı alt soy bulunmuyor</span>`;
+
+        container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <aside class="lg:col-span-4 bg-cardbg rounded-xl p-6 gold-border flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-col items-center text-center pb-6 border-b border-gold/20">
+                                <div class="w-24 h-24 rounded-full border-2 ${person.isEmperor ? "border-gold bg-tyrian/40 shadow-lg shadow-gold/20" : "border-gold/40 bg-obsidian"} flex items-center justify-center mb-4">
+                                    ${person.isEmperor
+            ? `<svg class="w-12 h-12 text-gold-light" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>`
+            : `<svg class="w-12 h-12 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>`
+        }
+                                </div>
+                                <span class="px-3 py-0.5 rounded-full bg-tyrian/50 border border-gold/30 font-cinzel text-[11px] tracking-wider text-gold-light">
+                                    ${person.dynasty} Hanedanı
+                                </span>
+                                <h1 class="font-cinzel text-2xl text-zinc-100 mt-3 tracking-wide">${person.name}</h1>
+                                <p class="font-garamond italic text-gold text-lg mt-0.5">${person.title}</p>
+                                <div class="mt-3 px-4 py-1 rounded bg-obsidian border border-gold/25 font-cinzel text-xs text-gold-light tracking-widest">
+                                    ${person.reign}
+                                </div>
+                            </div>
+
+                            <div class="py-5 border-b border-gold/20 space-y-2.5 text-xs">
+                                <div class="flex justify-between">
+                                    <span class="font-cinzel tracking-wider text-zinc-500">MERKEZ:</span>
+                                    <span class="text-zinc-200">${person.capital || "Konstantinopolis"}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="font-cinzel tracking-wider text-zinc-500">STATÜ:</span>
+                                    <span class="text-gold-light">${person.isEmperor ? "Basileus (İmparator)" : "Hanedan Üyesi"}</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-5 space-y-4">
+                                <div>
+                                    <h3 class="font-cinzel text-xs tracking-[0.2em] text-zinc-400 mb-2">SOY KÖKÜ / SELEFİ</h3>
+                                    ${parentHTML}
+                                </div>
+                                <div>
+                                    <h3 class="font-cinzel text-xs tracking-[0.2em] text-zinc-400 mb-2">ALT SOY / ARDILLARI</h3>
+                                    <div class="flex flex-wrap gap-2">
+                                        ${childrenHTML}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <section class="lg:col-span-8 space-y-6">
+                        <div class="bg-cardbg rounded-xl p-7 gold-border">
+                            <span class="font-cinzel text-xs tracking-[0.25em] text-gold uppercase">TARİHSEL PORTRE</span>
+                            <h2 class="font-cinzel text-2xl text-zinc-100 mt-1 pb-4 border-b border-gold/20">
+                                Hükümdarlık ve Siyasi Miras
+                            </h2>
+                            <p class="text-zinc-300 text-base leading-relaxed mt-5 font-light">
+                                ${person.bio}
+                            </p>
+                        </div>
+
+                        <div class="bg-charcoal/80 rounded-xl p-7 gold-border">
+                            <h3 class="font-cinzel text-lg tracking-[0.18em] text-gold-light mb-4">
+                                İCRAATLAR VE SEFERLER
+                            </h3>
+                            <ul class="space-y-3.5">
+                                ${person.events.map(ev => `
+                                    <li class="bg-obsidian/80 p-4 rounded-lg border border-gold/20 flex items-start gap-3">
+                                        <span class="text-gold mt-0.5">✦</span>
+                                        <span class="text-zinc-300 text-sm leading-relaxed">${ev}</span>
+                                    </li>
+                                `).join("")}
+                            </ul>
+                        </div>
+                    </section>
+                </div>
+            `;
+    });
+</script>
+</body>
+</html>
