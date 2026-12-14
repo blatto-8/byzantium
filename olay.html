@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarihsel Dönem — BASILEIA RHOMAION</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#09090b',
+                        charcoal: '#121215',
+                        cardbg: '#16161a',
+                        gold: { light: '#f0d58c', DEFAULT: '#c9a24b', dark: '#8c6d28' },
+                        tyrian: { DEFAULT: '#591628', light: '#7d2039' }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold/30 selection:text-gold-light">
+
+<header class="sticky top-0 z-50 bg-obsidian/92 backdrop-blur-md border-b border-gold/20">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-3.5 group">
+            <div class="w-12 h-12 rounded-full border border-gold/40 bg-charcoal flex items-center justify-center shadow-inner group-hover:border-gold transition">
+                <svg class="w-8 h-8 text-gold" viewBox="0 0 64 64" fill="none">
+                    <path d="M16 48C10 41 8 31 12 21C14 16 17 13 20 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M48 48C54 41 56 31 52 21C50 16 47 13 44 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M32 14V50M21 23L43 41M43 23L21 41" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M32 14C37 14 40 17 40 20.5C40 24 37 26.5 32 26.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                    <circle cx="32" cy="52" r="2" fill="currentColor"/>
+                </svg>
+            </div>
+            <div>
+                <span class="font-cinzel text-xl sm:text-2xl font-bold tracking-[0.22em] gold-text-gradient block leading-none">BASILEIA</span>
+                <span class="font-cinzel text-[10px] tracking-[0.28em] text-zinc-400 uppercase mt-1 block">ΒΑΣΙΛΕΙΑ ΡΩΜΑΙΩΝ</span>
+            </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-8 font-cinzel text-xs tracking-[0.22em] text-zinc-300">
+            <a href="index.html" class="hover:text-gold-light transition py-1">ANA SAYFA</a>
+            <a href="tarihce.html" class="nav-active hover:text-gold-light transition py-1">TARİHÇE</a>
+            <a href="imparatorlar.html" class="hover:text-gold-light transition py-1">İMPARATORLAR</a>
+            <a href="soy-agaci.html" class="hover:text-gold-light transition py-1">SOY AĞACI</a>
+            <a href="ordu.html" class="hover:text-gold-light transition py-1">ORDU</a>
+            <a href="kultur.html" class="hover:text-gold-light transition py-1">KÜLTÜR</a>
+        </nav>
+
+        <div class="flex lg:hidden items-center">
+            <select onchange="if(this.value) window.location.href=this.value" class="bg-charcoal border border-gold/30 text-gold-light font-cinzel text-xs rounded px-3 py-1.5 focus:outline-none">
+                <option value="">SAYFAYA GİT...</option>
+                <option value="index.html">ANA SAYFA</option>
+                <option value="tarihce.html">TARİHÇE</option>
+                <option value="imparatorlar.html">İMPARATORLAR</option>
+                <option value="soy-agaci.html">SOY AĞACI</option>
+                <option value="ordu.html">ORDU</option>
+                <option value="kultur.html">KÜLTÜR</option>
+            </select>
+        </div>
+    </div>
+</header>
+
+<main class="flex-1 fade-in max-w-[1200px] w-full mx-auto px-6 py-10">
+    <div class="mb-6 flex items-center justify-between gap-4">
+        <a href="tarihce.html" class="inline-flex items-center gap-2 font-cinzel text-xs tracking-[0.2em] text-gold hover:text-gold-light transition">
+            <span>←</span> KRONOLOJİYE DÖN
+        </a>
+        <a href="imparatorlar.html" class="font-cinzel text-xs tracking-[0.18em] text-zinc-400 hover:text-gold transition">
+            İMPARATORLAR →
+        </a>
+    </div>
+
+    <div id="event-container"></div>
+</main>
+
+<footer class="border-t border-gold/20 bg-obsidian py-8 mt-16">
+    <div class="max-w-[1380px] mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <div class="font-cinzel tracking-[0.2em] text-zinc-400">BASILEIA RHOMAION • DOĞU ROMA TARİHİ ARŞİVİ</div>
+        <div class="font-cinzel tracking-widest text-gold/70">MS 330 — MS 1453</div>
+    </div>
+</footer>
+
+<script src="veri.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id");
+        const container = document.getElementById("event-container");
+
+        if (!id || typeof EVENTS_DB === "undefined" || !EVENTS_DB[id]) {
+            container.innerHTML = `
+                    <div class="bg-cardbg rounded-xl p-12 gold-border text-center">
+                        <h1 class="font-cinzel text-2xl text-gold-light">Kayıt Bulunamadı</h1>
+                        <p class="text-zinc-400 text-sm mt-2">Aradığın dönem veya olay henüz veri.js içine eklenmemiş.</p>
+                        <a href="tarihce.html" class="inline-block mt-6 px-6 py-2.5 rounded bg-gold text-obsidian font-cinzel text-xs font-bold tracking-wider">TARİHÇEYE DÖN</a>
+                    </div>
+                `;
+            return;
+        }
+
+        const ev = EVENTS_DB[id];
+        document.title = `${ev.title} — BASILEIA RHOMAION`;
+
+        const peopleHTML = ev.relatedPeople && ev.relatedPeople.length > 0
+            ? ev.relatedPeople.map(p => `
+                    <a href="kisi.html?id=${p.id}" class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-tyrian/40 border border-gold/35 hover:border-gold text-xs text-zinc-100 transition">
+                        <span class="text-gold">♛</span>
+                        <span class="font-cinzel">${p.name}</span>
+                    </a>
+                `).join("")
+            : `<span class="text-xs text-zinc-500 italic">Bu dönem için kişi bağlantısı yakında eklenecek</span>`;
+
+        container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <aside class="lg:col-span-4 bg-cardbg rounded-xl p-6 gold-border flex flex-col justify-between">
+                        <div>
+                            <div class="pb-6 border-b border-gold/20">
+                                <span class="px-3 py-1 rounded-full bg-tyrian/50 border border-gold/30 font-cinzel text-[11px] tracking-wider text-gold-light">
+                                    ${ev.eraLabel}
+                                </span>
+                                <h1 class="font-cinzel text-2xl text-zinc-100 mt-4 leading-snug tracking-wide">
+                                    ${ev.title}
+                                </h1>
+                                <p class="font-garamond italic text-gold text-lg mt-1.5">${ev.subtitle}</p>
+                                <div class="mt-4 inline-block px-4 py-1.5 rounded bg-obsidian border border-gold/30 font-cinzel text-xs text-gold-light tracking-widest">
+                                    ${ev.years}
+                                </div>
+                            </div>
+
+                            <div class="py-5 border-b border-gold/20 space-y-3 text-xs">
+                                <div class="flex justify-between gap-2">
+                                    <span class="font-cinzel tracking-wider text-zinc-500">MERKEZ / BÖLGE:</span>
+                                    <span class="text-zinc-200 text-right">${ev.location}</span>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <span class="font-cinzel tracking-wider text-zinc-500">DÖNEM ARALIĞI:</span>
+                                    <span class="text-gold-light text-right">${ev.years}</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-5">
+                                <h3 class="font-cinzel text-xs tracking-[0.2em] text-zinc-400 mb-3">İLGİLİ HÜKÜMDARLAR</h3>
+                                <div class="flex flex-wrap gap-2">
+                                    ${peopleHTML}
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <section class="lg:col-span-8 space-y-6">
+                        <div class="bg-cardbg rounded-xl p-7 gold-border">
+                            <span class="font-cinzel text-xs tracking-[0.25em] text-gold uppercase">TARİHSEL ARKA PLAN</span>
+                            <h2 class="font-cinzel text-2xl text-zinc-100 mt-1 pb-4 border-b border-gold/20">
+                                Dönemin Siyasi ve Askeri Seyri
+                            </h2>
+                            <p class="text-zinc-300 text-base leading-relaxed mt-5 font-light">
+                                ${ev.context}
+                            </p>
+                        </div>
+
+                        <div class="bg-charcoal/80 rounded-xl p-7 gold-border">
+                            <h3 class="font-cinzel text-lg tracking-[0.18em] text-gold-light mb-4">
+                                KRİTİK DÖNÜM NOKTALARI
+                            </h3>
+                            <ul class="space-y-3.5">
+                                ${ev.details.map(item => `
+                                    <li class="bg-obsidian/80 p-4 rounded-lg border border-gold/20 flex items-start gap-3">
+                                        <span class="text-gold mt-0.5">✦</span>
+                                        <span class="text-zinc-300 text-sm leading-relaxed">${item}</span>
+                                    </li>
+                                `).join("")}
+                            </ul>
+                        </div>
+
+                        <div class="bg-cardbg rounded-xl p-7 gold-border border-l-4 border-l-gold">
+                            <span class="font-cinzel text-xs tracking-[0.25em] text-gold uppercase">TARİHSEL SONUÇ</span>
+                            <p class="text-zinc-200 text-base leading-relaxed mt-2">
+                                ${ev.consequences}
+                            </p>
+                        </div>
+                    </section>
+                </div>
+            `;
+    });
+</script>
+</body>
+</html>

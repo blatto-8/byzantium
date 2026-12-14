@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tarihçe — BASILEIA RHOMAION</title>
+    <title>Tarihçe & Kronoloji — BASILEIA RHOMAION</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,7 +45,7 @@
             </div>
         </a>
 
-        <nav class="hidden lg:flex items-center gap-9 font-cinzel text-xs tracking-[0.22em] text-zinc-300">
+        <nav class="hidden lg:flex items-center gap-8 font-cinzel text-xs tracking-[0.22em] text-zinc-300">
             <a href="index.html" class="hover:text-gold-light transition py-1">ANA SAYFA</a>
             <a href="tarihce.html" class="nav-active hover:text-gold-light transition py-1">TARİHÇE</a>
             <a href="imparatorlar.html" class="hover:text-gold-light transition py-1">İMPARATORLAR</a>
@@ -68,20 +68,29 @@
 </header>
 
 <main class="flex-1 fade-in max-w-[1380px] w-full mx-auto px-6 py-12">
-    <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-gold/25 pb-6 mb-8 gap-4">
+    <!-- Üst Başlık ve Dönem Filtreleri -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between border-b border-gold/25 pb-6 mb-12 gap-5">
         <div>
-            <span class="font-cinzel text-xs tracking-[0.28em] text-gold uppercase">MS 306 — MS 1453</span>
+            <span class="font-cinzel text-xs tracking-[0.28em] text-gold uppercase">CHRONICON BYZANTINUM</span>
             <h1 class="font-cinzel text-3xl sm:text-4xl gold-text-gradient tracking-[0.15em] mt-1">İMPARATORLUK KRONOLOJİSİ</h1>
         </div>
-        <div class="flex flex-wrap gap-2" id="era-filters">
-            <button onclick="filterEras('all', this)" class="era-filter-btn px-3.5 py-1.5 rounded text-xs font-cinzel tracking-wider bg-gold text-obsidian font-semibold">TÜMÜ</button>
-            <button onclick="filterEras('erken', this)" class="era-filter-btn px-3.5 py-1.5 rounded text-xs font-cinzel tracking-wider bg-cardbg text-zinc-300 border border-gold/25 hover:border-gold">ERKEN DÖNEM (306-610)</button>
-            <button onclick="filterEras('orta', this)" class="era-filter-btn px-3.5 py-1.5 rounded text-xs font-cinzel tracking-wider bg-cardbg text-zinc-300 border border-gold/25 hover:border-gold">ORTA DÖNEM (610-1081)</button>
-            <button onclick="filterEras('komnenos', this)" class="era-filter-btn px-3.5 py-1.5 rounded text-xs font-cinzel tracking-wider bg-cardbg text-zinc-300 border border-gold/25 hover:border-gold">KOMNENOS & GEÇ DÖNEM</button>
+
+        <div id="era-filters" class="flex flex-wrap gap-2">
+            <button onclick="filterEra('all')" data-era="all" class="era-btn px-4 py-2 rounded font-cinzel text-xs tracking-wider bg-gold text-obsidian font-bold transition">TÜM DÖNEMLER</button>
+            <button onclick="filterEra('erken')" data-era="erken" class="era-btn px-4 py-2 rounded font-cinzel text-xs tracking-wider bg-cardbg text-zinc-300 border border-gold/30 hover:border-gold transition">ERKEN DÖNEM</button>
+            <button onclick="filterEra('orta')" data-era="orta" class="era-btn px-4 py-2 rounded font-cinzel text-xs tracking-wider bg-cardbg text-zinc-300 border border-gold/30 hover:border-gold transition">ORTA DÖNEM</button>
+            <button onclick="filterEra('gec')" data-era="gec" class="era-btn px-4 py-2 rounded font-cinzel text-xs tracking-wider bg-cardbg text-zinc-300 border border-gold/30 hover:border-gold transition">KOMNENOS & GEÇ DÖNEM</button>
         </div>
     </div>
 
-    <div id="timeline-container" class="space-y-6 relative before:content-[''] before:absolute before:left-4 md:before:left-1/2 before:top-0 before:bottom-0 before:w-px before:bg-gold/25">
+    <!-- Ortada Dikey Altın Çizgi + Sağ-Sol Zikzak Kartlar -->
+    <div class="relative">
+        <!-- Masaüstü Orta Dikey Çizgi -->
+        <div class="hidden lg:block absolute left-1/2 top-0 bottom-0 w-px bg-gold/25 -translate-x-1/2"></div>
+        <!-- Mobil Sol Dikey Çizgi -->
+        <div class="lg:hidden absolute left-3 top-0 bottom-0 w-px bg-gold/25"></div>
+
+        <div id="timeline-zigzag" class="space-y-10 lg:space-y-12"></div>
     </div>
 </main>
 
@@ -92,92 +101,87 @@
     </div>
 </footer>
 
+<script src="veri.js"></script>
 <script>
-    const ERAS_DATA = [
-        {
-            group: 'erken',
-            years: '306 — 337',
-            title: 'Konstantin ve Nova Roma\'nın Kuruluşu',
-            subtitle: 'Tetrarşinin Sonu ve Başkentin Doğuya Taşınması',
-            summary: '306 yılında Britanya\'da Augustus ilan edilen I. Konstantinos, 312 Milvian Köprüsü Zaferi ile Batı\'yı, 324\'te Licinius\'u yenerek tüm Roma dünyasını birleştirdi. 11 Mayıs 330\'da Byzantion\'u "Nova Roma" (Konstantinopolis) adıyla yeni başkent ilan ederek Doğu Roma\'nın bin yıllık temelini attı.',
-            keyPoints: ['313 Milano Fermanı ile Hristiyanlığa serbestlik', '325 Birinci İznik Konsili', 'Solidus altın sikke reformu ile bin yıllık ekonomik istikrar']
-        },
-        {
-            group: 'erken',
-            years: '527 — 565',
-            title: 'Justinianus Restorasyonu (Renovatio Imperii)',
-            subtitle: 'Eski Roma Topraklarının Yeniden Fethi ve Altın Çağ',
-            summary: 'I. Justinianus ve İmparatoriçe Theodora döneminde imparatorluk; General Belisarius ve Narses komutasında Kuzey Afrika (Vandallar), İtalya (Ostrogotlar) ve Güney İspanya\'yı yeniden fethetti. 532 Nika İsyanı bastırıldıktan sonra Ayasofya inşa edildi ve Roma hukuku derlendi.',
-            keyPoints: ['Corpus Juris Civilis (Justinianus Kanunları)', '537 Ayasofya\'nın açılışı', '541 Justinianus Vebası\'nın demografik darbesi']
-        },
-        {
-            group: 'orta',
-            years: '610 — 717',
-            title: 'Herakleios ve Thema Sistemine Geçiş',
-            subtitle: 'Sasani Zaferi, İslam Fetihleri ve Devletin Yeniden Yapılanması',
-            summary: 'Herakleios, Sasani İmparatorluğu\'nu 627 Ninova Savaşı\'nda kesin yenilgiye uğratarak Gerçek Haç\'ı Kudüs\'e geri getirdi. Ancak hemen ardından başlayan İslam fetihleriyle Suriye, Mısır ve Kuzey Afrika kaybedildi. Anadolu, askeri-idari bölgeler olan "Thema"lara bölünerek imparatorluk hayatta tutuldu.',
-            keyPoints: ['Latinceden Yunancaya resmi dil geçişi (Basileus unvanı)', '674-678 ve 717-718 İstanbul Kuşatmalarının Rum Ateşi ile püskürtülmesi']
-        },
-        {
-            group: 'orta',
-            years: '867 — 1056',
-            title: 'Makedon Rönesansı ve II. Basileios',
-            subtitle: 'Balkanlar ve Doğu Akdeniz\'de Zirve Dönemi',
-            summary: 'I. Basileios ile başlayan Makedon Hanedanı döneminde bilim, sanat ve hukuk yeniden canlandı. II. Basileios (Bulgaroktonos), Birinci Bulgar İmparatorluğu\'nu yıkarak Tuna sınırına ulaştı ve Doğu\'da Gürcü-Ermeni prensliklerini ilhak ederek imparatorluğu Justinianus\'tan sonraki en geniş sınırlarına taşıdı.',
-            keyPoints: ['988 Kiev Rus Knezi Vladimir\'in Ortodoksluğu kabulü', '1054 Büyük Bölünme (Doğu-Batı Kiliselerinin ayrılması)']
-        },
-        {
-            group: 'komnenos',
-            years: '1081 — 1185',
-            title: 'Komnenos Restorasyonu',
-            subtitle: 'Malazgirt Sonrası Toparlanma, I. Manuel ve Andronikos',
-            summary: '1071 Malazgirt yenilgisi ve iç savaşlarla çökme noktasına gelen devleti I. Aleksios Komnenos yeniden ayağa kaldırdı. Oğlu II. İoannis ve torunu I. Manuel Komnenos döneminde imparatorluk hem Haçlı devletleri hem Anadolu Selçukluları hem de Macaristan üzerinde yeniden başat güç haline geldi. I. Andronikos Komnenos\'un sert ve kanlı yönetimi hanedanın sonunu getirdi.',
-            keyPoints: ['1095-1099 Birinci Haçlı Seferi diplomasi dengesi', '1176 Miryokefalon Savaşı ve Anadolu\'nun kesin kaybı', '1185 Andronikos Komnenos\'un devrilmesi ve Angeloslar krizi']
-        },
-        {
-            group: 'komnenos',
-            years: '1204 — 1453',
-            title: 'Latin İstilası ve Palaiologos Dönemi',
-            subtitle: '1204 Yağması, İznik Sürgünü ve 29 Mayıs 1453',
-            summary: '1204 Dördüncü Haçlı Seferi\'nde Konstantinopolis yağmalandı ve Latin İmparatorluğu kuruldu. VIII. Mikhael Palaiologos 1261\'de başkenti geri alsa da devlet bir daha eski gücüne kavuşamadı. XI. Konstantinos Palaiologos\'un 29 Mayıs 1453\'te surlarda hayatını kaybetmesiyle Doğu Roma tarihi sona erdi.',
-            keyPoints: ['1204-1261 İznik İmparatorluğu direnişi', 'Geç Bizans sanat ve felsefe rönesansı (Mistralı Plethon)']
-        }
-    ];
+    let currentEra = "all";
 
-    function filterEras(group, btnEl) {
-        document.querySelectorAll('.era-filter-btn').forEach(btn => {
-            btn.classList.remove('bg-gold', 'text-obsidian', 'font-semibold');
-            btn.classList.add('bg-cardbg', 'text-zinc-300', 'border', 'border-gold/25');
+    function filterEra(era) {
+        currentEra = era;
+        document.querySelectorAll(".era-btn").forEach(btn => {
+            const isSelected = btn.getAttribute("data-era") === era;
+            btn.className = isSelected
+                ? "era-btn px-4 py-2 rounded font-cinzel text-xs tracking-wider bg-gold text-obsidian font-bold transition"
+                : "era-btn px-4 py-2 rounded font-cinzel text-xs tracking-wider bg-cardbg text-zinc-300 border border-gold/30 hover:border-gold transition";
         });
-        btnEl.classList.remove('bg-cardbg', 'text-zinc-300', 'border', 'border-gold/25');
-        btnEl.classList.add('bg-gold', 'text-obsidian', 'font-semibold');
-        renderTimeline(group);
+        renderZigzagTimeline();
     }
 
-    function renderTimeline(group) {
-        const container = document.getElementById('timeline-container');
-        const filtered = group === 'all' ? ERAS_DATA : ERAS_DATA.filter(item => item.group === group);
+    function renderZigzagTimeline() {
+        const container = document.getElementById("timeline-zigzag");
+        const allEvents = Object.values(EVENTS_DB);
+        const filtered = currentEra === "all"
+            ? allEvents
+            : allEvents.filter(ev => ev.eraKey === currentEra);
 
-        container.innerHTML = filtered.map((era, idx) => `
-                <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between pl-10 md:pl-0">
-                    <div class="absolute left-2.5 md:left-1/2 md:-translate-x-1/2 w-3.5 h-3.5 rounded-full bg-gold border-4 border-obsidian shadow"></div>
+        if (filtered.length === 0) {
+            container.innerHTML = '<div class="text-center py-12 text-zinc-400 font-cinzel tracking-wider">Bu dönem için henüz kayıt eklenmedi.</div>';
+            return;
+        }
 
-                    <div class="w-full md:w-[46%] ${idx % 2 === 0 ? 'md:mr-auto' : 'md:ml-auto'} bg-cardbg rounded-lg p-6 gold-border gold-border-hover">
-                        <div class="mb-2">
-                            <span class="font-cinzel text-xs tracking-[0.22em] text-gold font-semibold">${era.years}</span>
+        container.innerHTML = filtered.map((ev, index) => {
+            const isLeft = index % 2 === 0;
+
+            const cardHTML = `
+                    <a href="olay.html?id=${ev.id}" class="block bg-cardbg rounded-xl p-7 gold-border gold-border-hover group transition">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-cinzel text-xs font-semibold tracking-[0.2em] text-gold">
+                                ${ev.years}
+                            </span>
+                            <span class="font-cinzel text-[11px] tracking-wider text-zinc-500 group-hover:text-gold-light transition">
+                                DETAY →
+                            </span>
                         </div>
-                        <h3 class="font-cinzel text-lg text-zinc-100 tracking-wide">${era.title}</h3>
-                        <p class="font-garamond italic text-gold-light/85 text-base mt-0.5">${era.subtitle}</p>
-                        <p class="text-zinc-400 text-sm leading-relaxed mt-3">${era.summary}</p>
-                        <ul class="mt-4 pt-3 border-t border-gold/15 space-y-1.5">
-                            ${era.keyPoints.map(pt => `<li class="text-xs text-zinc-300 flex items-start gap-2"><span class="text-gold">✦</span><span>${pt}</span></li>`).join('')}
+
+                        <h2 class="font-cinzel text-xl text-zinc-100 group-hover:text-gold-light transition tracking-wide mt-2">
+                            ${ev.title}
+                        </h2>
+
+                        <p class="font-garamond italic text-gold text-base mt-1">
+                            ${ev.subtitle}
+                        </p>
+
+                        <p class="text-zinc-300 text-sm leading-relaxed mt-3.5 font-light">
+                            ${ev.summary}
+                        </p>
+
+                        <ul class="mt-5 pt-4 border-t border-gold/15 space-y-2">
+                            ${ev.bullets.map(b => `
+                                <li class="flex items-start gap-2.5 text-xs text-zinc-300">
+                                    <span class="text-gold text-[10px] mt-0.5">✦</span>
+                                    <span>${b}</span>
+                                </li>
+                            `).join("")}
                         </ul>
+                    </a>
+                `;
+
+            return `
+                    <div class="relative grid grid-cols-1 lg:grid-cols-2 items-center">
+                        <!-- Masaüstü Orta Nokta -->
+                        <span class="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-gold shadow-[0_0_10px_rgba(201,162,75,0.7)] z-10"></span>
+                        <!-- Mobil Sol Nokta -->
+                        <span class="lg:hidden absolute left-3 top-8 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-gold shadow-[0_0_10px_rgba(201,162,75,0.7)] z-10"></span>
+
+                        ${isLeft
+                ? `<div class="pl-8 lg:pl-0 lg:pr-12">${cardHTML}</div><div class="hidden lg:block"></div>`
+                : `<div class="hidden lg:block"></div><div class="pl-8 lg:pl-12">${cardHTML}</div>`
+            }
                     </div>
-                </div>
-            `).join('');
+                `;
+        }).join("");
     }
 
-    document.addEventListener('DOMContentLoaded', () => renderTimeline('all'));
+    document.addEventListener("DOMContentLoaded", renderZigzagTimeline);
 </script>
 </body>
 </html>
